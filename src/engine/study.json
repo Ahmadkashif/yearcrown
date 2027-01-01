@@ -1,0 +1,262 @@
+{
+ "cases": 864,
+ "none": 0,
+ "faults": 0,
+ "unsure": 0,
+ "unsureByAtMost": 0,
+ "slowMs": 38,
+ "patientPays": {
+  "soon": 3042,
+  "hand": 2848,
+  "best": 2783,
+  "suggested": 2809
+ },
+ "cheaperThanSoon": 381,
+ "meanSavedAgainstSoon": 259,
+ "middleSavedAgainstSoon": 0,
+ "cheaperThanHand": 144,
+ "meanSavedAgainstHand": 64,
+ "whenCheaperThanHand": 387,
+ "suggested": {
+  "notTheCheapest": 170,
+  "costsMoreBy": 128,
+  "endsSoonerByDays": 292,
+  "cheaperThanHand": 124,
+  "byDollars": 300,
+  "dearerThanHand": 81,
+  "dearerByDollars": 41,
+  "lowestWaitsOverAYear": 89,
+  "chosenWithinAYear": 69,
+  "longestWaitMonths": 12,
+  "sameAsSoon": 564,
+  "dearerThanSoon": 0
+ },
+ "dearerThanEither": 0,
+ "byMonth": {
+  "10": {
+   "soon": 3061,
+   "hand": 2822,
+   "best": 2756,
+   "suggested": 2781
+  },
+  "11": {
+   "soon": 3056,
+   "hand": 2829,
+   "best": 2762,
+   "suggested": 2787
+  },
+  "12": {
+   "soon": 2842,
+   "hand": 2829,
+   "best": 2762,
+   "suggested": 2762
+  },
+  "01": {
+   "soon": 3061,
+   "hand": 2860,
+   "best": 2799,
+   "suggested": 2828
+  },
+  "02": {
+   "soon": 3061,
+   "hand": 2860,
+   "best": 2799,
+   "suggested": 2828
+  },
+  "03": {
+   "soon": 3061,
+   "hand": 2860,
+   "best": 2799,
+   "suggested": 2828
+  },
+  "04": {
+   "soon": 3061,
+   "hand": 2860,
+   "best": 2799,
+   "suggested": 2828
+  },
+  "05": {
+   "soon": 3061,
+   "hand": 2860,
+   "best": 2799,
+   "suggested": 2828
+  },
+  "06": {
+   "soon": 3061,
+   "hand": 2860,
+   "best": 2799,
+   "suggested": 2825
+  },
+  "07": {
+   "soon": 3061,
+   "hand": 2860,
+   "best": 2799,
+   "suggested": 2825
+  },
+  "08": {
+   "soon": 3061,
+   "hand": 2826,
+   "best": 2765,
+   "suggested": 2791
+  },
+  "09": {
+   "soon": 3061,
+   "hand": 2849,
+   "best": 2765,
+   "suggested": 2791
+  }
+ },
+ "byCase": {
+  "Two crowns": {
+   "soon": 1919,
+   "hand": 1914,
+   "best": 1914,
+   "suggested": 1918
+  },
+  "Three crowns": {
+   "soon": 2986,
+   "hand": 2877,
+   "best": 2872,
+   "suggested": 2895
+  },
+  "Root canal now, then its crown": {
+   "soon": 2087,
+   "hand": 2082,
+   "best": 2082,
+   "suggested": 2082
+  },
+  "Root canal now, its crown, and two more crowns": {
+   "soon": 4558,
+   "hand": 4036,
+   "best": 3996,
+   "suggested": 4003
+  },
+  "Four fillings and a crown": {
+   "soon": 1377,
+   "hand": 1374,
+   "best": 1372,
+   "suggested": 1375
+  },
+  "Four crowns and two fillings": {
+   "soon": 4765,
+   "hand": 4145,
+   "best": 4058,
+   "suggested": 4104
+  },
+  "Tooth out, then a partial": {
+   "soon": 1421,
+   "hand": 1421,
+   "best": 1421,
+   "suggested": 1421
+  },
+  "Three-unit bridge": {
+   "soon": 2963,
+   "hand": 2843,
+   "best": 2843,
+   "suggested": 2864
+  },
+  "Front root canal, crown, and three fillings": {
+   "soon": 1993,
+   "hand": 1970,
+   "best": 1954,
+   "suggested": 1954
+  },
+  "Two root canals and two crowns": {
+   "soon": 4133,
+   "hand": 3993,
+   "best": 3986,
+   "suggested": 3986
+  },
+  "Cleaning, two fillings, one crown": {
+   "soon": 1149,
+   "hand": 1149,
+   "best": 1147,
+   "suggested": 1147
+  },
+  "Six crowns": {
+   "soon": 7158,
+   "hand": 6370,
+   "best": 5756,
+   "suggested": 5954
+  }
+ },
+ "byPlan": {
+  "Aetna Dental": {
+   "soon": 3047,
+   "hand": 2846,
+   "best": 2800,
+   "suggested": 2806
+  },
+  "Blue Cross Blue Shield FEP Dental": {
+   "soon": 3034,
+   "hand": 2819,
+   "best": 2772,
+   "suggested": 2785
+  },
+  "Delta Dental": {
+   "soon": 3034,
+   "hand": 2819,
+   "best": 2772,
+   "suggested": 2785
+  },
+  "GEHA Connection Dental Federal": {
+   "soon": 2794,
+   "hand": 2749,
+   "best": 2749,
+   "suggested": 2749
+  },
+  "United Concordia Dental": {
+   "soon": 3314,
+   "hand": 3036,
+   "best": 2835,
+   "suggested": 2944
+  },
+  "UnitedHealthcare Dental": {
+   "soon": 3034,
+   "hand": 2819,
+   "best": 2772,
+   "suggested": 2785
+  }
+ },
+ "sources": {
+  "plans": [
+   {
+    "name": "Aetna Dental",
+    "max": 1500,
+    "deductible": 50,
+    "link": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/02AP-01.pdf"
+   },
+   {
+    "name": "Blue Cross Blue Shield FEP Dental",
+    "max": 1500,
+    "deductible": 0,
+    "link": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/02AP-03.pdf"
+   },
+   {
+    "name": "Delta Dental",
+    "max": 1500,
+    "deductible": 0,
+    "link": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/02AP-05.pdf"
+   },
+   {
+    "name": "GEHA Connection Dental Federal",
+    "max": 2500,
+    "deductible": 0,
+    "link": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/02AP-08.pdf"
+   },
+   {
+    "name": "United Concordia Dental",
+    "max": 1000,
+    "deductible": 0,
+    "link": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/02AP-14.pdf"
+   },
+   {
+    "name": "UnitedHealthcare Dental",
+    "max": 1500,
+    "deductible": 0,
+    "link": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/pdf/2027/brochures/02AP-15.pdf"
+   }
+  ],
+  "fees": "https://apps.wcb.ny.gov/content/main/regulations/adopted/dental-fee-2025-10/dental-fee-schedule.pdf"
+ }
+}

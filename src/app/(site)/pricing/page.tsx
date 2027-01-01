@@ -1,0 +1,9 @@
+import type { Metadata } from "next"; import Link from "next/link"; import { product } from "@config"; import { Tooth } from "@/client/tooth"; import { billingOn } from "@/server/plans";
+export const metadata: Metadata = { title: "Pricing", description: "Two plans by the number of patients you plan in a month. No card to try it." }; export const dynamic = "force-dynamic";
+export default function Page() {
+  const on = billingOn();
+  return <div className="pricing"><header><h1>Priced by the patients you plan</h1><p>Only new treatment plans count. Changing one, or sending it again, is free.</p>{!on && <p className="notice">Free while we&apos;re starting out. We&apos;ll ask before we charge.</p>}</header>
+    <div className="price-pair">{product.plans.map((p) => <section key={p.id} aria-labelledby={p.id} data-plan={p.id}><div className="heap" aria-hidden="true">{Array.from({ length: p.id === "busy" ? 16 : 3 }, (_, k) => <Tooth key={k} work={(["crown", "filling", "root", "crown"] as const)[k % 4]} size={p.id === "busy" ? 62 : 108} />)}</div><h2 id={p.id}>{p.name}</h2><p className="price"><strong>${p.monthly}</strong> a month</p><p>{p.limits.charts} new patients planned each month, {p.limits.members} people who sign in</p></section>)}</div>
+    <p className="buttons mid"><Link className="button big" href="/sign-up">{on ? `Try it free for ${product.trialDays} days` : "Plan a patient"}</Link></p>
+    <dl className="asks"><div><dt>What is in each plan?</dt><dd>Everything: planning, approval, patient pages, PDFs and downloads.</dd></div><div><dt>We have two locations.</dt><dd>Use one account for both, or one for each. Busy office has room for both.</dd></div><div><dt>What if we reach the limit?</dt><dd>You can still change, approve and send the plans you have. New ones wait for the next month, or for the bigger plan.</dd></div><div><dt>What if we stop?</dt><dd>You can still read and download everything.</dd></div></dl></div>;
+}

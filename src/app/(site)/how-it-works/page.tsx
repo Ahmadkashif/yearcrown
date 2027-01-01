@@ -1,0 +1,14 @@
+import type { Metadata } from "next"; import Link from "next/link"; import { Do } from "@/client/account-forms";
+export const metadata: Metadata = { title: "How it works", description: "From the benefit check to the patient's yes, in five steps." };
+const STEPS = [
+  ["Enter the benefits once", "Copy the yearly maximum, the deductible and the percents from the benefit summary. Say which day counts for a crown: the day it is started, or the day it is cemented. The next patient with the same plan needs none of this.", "benefits", "A form with the yearly maximum, deductible and the percent for each class"],
+  ["Add the treatments and the dentist's limits", "Pick them from your fee list. For each one, say if it can't wait, has a last day, or can wait. Add what must come first and how long it heals.", "limits", "The list of treatments with the limit of each one"],
+  ["Compare the ways", "You see the cheapest dates next to everything as soon as possible, and next to the usual split by hand. If the cheapest dates make the patient wait a long time for a small saving, it suggests another way. It never suggests a wait of more than 12 months. Press a visit to move it, and the cost changes with it.", "ways", "Three ways to plan the same patient, and two benefit years with their visits"],
+  ["The dentist approves", "Only a person you named as a dentist can approve. Their name and the day stand on the plan. Any later change to the plan ends the approval.", "approve", "The list of visits with the dentist's approval box"],
+  ["The patient says yes", "Print the page or send the link, and tell them the code. As visits take place, enter the day and what the insurance really paid. The rest is worked out again.", "answer", "A patient's page on a phone with the buttons to say yes or ask a question"],
+] as const;
+export default function Page() {
+  return <div className="how"><header><h1>From the benefit check to the patient&apos;s yes</h1><p>The office enters the money and the treatments. The dentist says what can wait and approves the dates.</p></header><ol>{STEPS.map(([h, p, k, alt], i) => <li key={k}><div><span className="step" aria-hidden="true">{i + 1}</span><h2>{h}</h2><p>{p}</p></div><img src={`/shots/${k}.webp`} alt={alt} width="900" height="620" loading={i ? "lazy" : undefined} /></li>)}</ol>
+    <section className="wont"><h2>What it won&apos;t do</h2><ul><li>It doesn&apos;t say what a tooth needs or how long it can wait. The dentist does.</li><li>It doesn&apos;t look up benefits. You enter what the insurer told you.</li><li>It doesn&apos;t promise a payment. The insurer decides when it gets the claim.</li><li>It doesn&apos;t book visits. Copy the days into your own schedule.</li><li>It handles one dental plan for each patient, not two.</li></ul></section>
+    <p className="buttons"><Link className="button big" href="/sign-up">Plan a patient</Link><Do path="/api/sample" then="/app">Look at a sample practice</Do></p></div>;
+}

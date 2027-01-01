@@ -1,0 +1,3 @@
+import type { TreatmentRow } from "@/product/charts"; import { Treatments } from "@/product/shapes"; import { api } from "@/server/api"; import { Oops } from "@/server/errors";
+export const GET = api(({ ws }) => ({ treatments: ws.data.list<TreatmentRow>("treatment", { order: "name" }) }));
+export const POST = api(async ({ ws, body }) => { const { list } = await body(Treatments); if (ws.data.count("treatment") + list.length > 600) throw new Oops(409, "A practice can keep 600 treatments."); const rows = list.map((t) => ws.data.insert<TreatmentRow>("treatment", t)); ws.record("treatments.added", rows.map((r) => r.name).join(", ").slice(0, 200)); return { treatments: rows }; });
