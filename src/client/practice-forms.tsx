@@ -1,0 +1,10 @@
+"use client";
+import type { DentistRow, PracticeRow } from "@/product/charts"; import { cents, dollars, In, need, useDo } from "./bits"; import { send } from "./send";
+export function PracticeForm({ p }: { p: PracticeRow }) {
+  const d = useDo();
+  return <form onSubmit={(e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>; d.run(async () => { await send("/api/practice", { phone: v.phone, sitting: Number(v.sitting), pace: Number(v.pace), worth: need(cents(v.worth), "what a year of waiting must save") }, "PATCH"); return "Saved."; }); }}><div className="grid"><In label="Phone that patients call" name="phone" type="tel" defaultValue={p.phone} maxLength={40} hint="It stands on every patient's page" /><In label="Longest visit, in minutes" name="sitting" type="number" min={30} max={480} defaultValue={p.sitting} required /><In label="Fewest days between two visits" name="pace" type="number" min={1} max={60} defaultValue={p.pace} required /><In label="A year of waiting must save, in dollars" name="worth" inputMode="decimal" defaultValue={dollars(p.worth)} required hint="Dates that save less for the wait aren't suggested. A wait over 12 months never is." /></div>{d.say}<p><button disabled={d.busy}>Save</button></p></form>;
+}
+export function DentistForm({ userId, user, had }: { userId: string; user: string; had: DentistRow | null }) {
+  const d = useDo();
+  return <form className="inline" onSubmit={(e) => { e.preventDefault(); const name = String(new FormData(e.currentTarget).get("name")); d.call("/api/dentists", { userId, name, on: true }, "POST", "Saved."); }}><In label={`${user}, as patients know them`} name="name" defaultValue={had?.name ?? ""} placeholder="Dr. Lee" required maxLength={80} /><button className={had ? "secondary" : ""} disabled={d.busy}>{had ? "Save name" : "Is a dentist"}</button>{had && <button type="button" className="quiet" onClick={() => d.run(async () => { await send("/api/dentists", { userId, name: had.name, on: false }); })}>Not a dentist here</button>}{d.say}</form>;
+}

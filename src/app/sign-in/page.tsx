@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import Link from "next/link"; import { SignInForm } from "@/client/account-forms"; import { Door } from "@/client/door";
+export const metadata: Metadata = { title: "Sign in" };
+export default async function Page({ searchParams }: PageProps<"/sign-in">) { const { invite, reset } = await searchParams, next = typeof invite === "string" && /^[\w-]+$/.test(invite) ? `/invite/${invite}` : "/app"; return <Door title="Sign in" foot={<><p><Link href="/forgot">Forgot your password?</Link></p><p>New here? <Link href="/sign-up">Create account</Link></p></>}>{reset && <p role="status" className="notice">Your new password is saved. Sign in with it.</p>}<SignInForm next={next} /></Door>; }

@@ -1,0 +1,10 @@
+/* Only what makes the menu work. Colours and spacing are yours. The header must be a flex row that may wrap. */
+[data-part="menu-button"] { display: none; margin-left: auto; min-height: 44px; }
+[data-part="menu"] { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+@media (max-width: 47.99rem) {
+  [data-part="menu-button"] { display: inline-flex; align-items: center; }
+  [data-part="menu"] { display: none; flex-basis: 100%; }
+  [data-part="menu"][data-open] { display: grid; gap: .25rem; }
+  [data-part="menu"] nav { display: grid; }
+  [data-part="menu"] nav a { padding-block: .625rem; }
+}

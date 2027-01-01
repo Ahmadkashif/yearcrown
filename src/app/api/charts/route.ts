@@ -1,0 +1,3 @@
+import { type BenefitRow, practiceOf, type Row } from "@/product/charts"; import { NewChart } from "@/product/shapes"; import { api } from "@/server/api"; import { assertRoom } from "@/server/plans";
+export const GET = api(({ ws }) => ({ charts: ws.data.list<Row>("chart", { order: "updated_at", desc: true }).map(({ code_hash: _, ...r }) => r) }));
+export const POST = api(async ({ ws, body }) => { const { benefitId, ...x } = await body(NewChart), b = ws.data.get<BenefitRow>("benefit", benefitId, "That benefit plan"); assertRoom(ws.id, "charts"); practiceOf(ws); const row = ws.data.insert<Row>("chart", { ...x, benefit_id: b.id, benefit_name: b.name, rules: b.rules }); ws.record("plan.added", row.label); return { chart: { id: row.id } }; });
