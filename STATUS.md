@@ -27,7 +27,7 @@ The criteria are in `docs/PRODUCT.md`. "Journey" is `tests/e2e/journey.spec.ts`,
 
 All run on 2027-01-01 from a clean copy without `node_modules`, except Lighthouse, Docker and the walk.
 
-- `npm test`: 12 engine tests and 99 unit and API tests pass. Three of them fix the clock at the evening of December 31 in New York and Los Angeles, when UTC has the next day, and at the morning of January 1 in Tokyo, when UTC has the day before.
+- `npm test`: 12 engine tests and 100 unit and API tests pass. Three of them fix the clock at the evening of December 31 in New York and Los Angeles, when UTC has the next day, and at the morning of January 1 in Tokyo, when UTC has the day before.
 - `npm run test:e2e`: 12 of 12 pass (6 journeys at two sizes, axe WCAG 2.1 AA, no page wider than the screen). It also reads the source of a live and a dead private link, for the name and for the words of the home page.
 - `npm run typecheck` and `npm run build` pass. `npm audit` finds 0 known vulnerabilities.
 - `docker compose up`: builds, becomes healthy, opens the home page and the sample, and makes the patient's page as a PDF.
