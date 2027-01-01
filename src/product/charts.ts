@@ -46,9 +46,11 @@ const days = (d: ItemIn["did"]) => (d ? { start: d.start, finish: d.finish, paid
 /** Records what really happened. The dates of the other visits stay, and the sums are worked out again. */
 export function happened(ws: Workspace, r: Row, x: { item: string; start: string | null; finish: string | null; paid: number | null }): Row {
   if (r.state === "draft" || r.state === "closed") throw new Oops(409, "Record visits after a dentist has approved the plan."); const items = JSON.parse(r.items) as ItemIn[], i = items.find((k) => k.id === x.item); if (!i) throw new Oops(404, "That treatment wasn't found.");
-  if (x.start && x.start > today(ws)) throw new Oops(400, "That day hasn't come yet."); if (x.finish && x.finish > today(ws)) throw new Oops(400, "The last visit hasn't come yet. Leave its day empty until it is done."); if (x.finish && x.start && x.finish < x.start) throw new Oops(400, "The finish can't be before the start.");
+  // A day that is saved already is not checked again: after a move to a zone further west it can still be to come.
+  const now = today(ws), old = i.did ?? null;
+  if (x.start && x.start !== old?.start && x.start > now) throw new Oops(400, "That day hasn't come yet."); if (x.finish && x.finish !== old?.finish && x.finish > now) throw new Oops(400, "The last visit hasn't come yet. Leave its day empty until it is done."); if (x.finish && x.start && x.finish < x.start) throw new Oops(400, "The finish can't be before the start.");
   if (x.paid !== null && !x.finish) throw new Oops(400, "The plan pays after the treatment is finished. Give the day first."); if (x.paid !== null && x.paid > i.fee) throw new Oops(400, "The plan can't pay more than the fee.");
-  const old = i.did ?? null; i.did = x.start ? { start: x.start, finish: i.second ? x.finish : (x.finish ?? x.start), paid: x.paid } : null;
+  i.did = x.start ? { start: x.start, finish: i.second ? x.finish : (x.finish ?? x.start), paid: x.paid } : null;
   const done = (JSON.parse(r.chosen!) as Done[]).map((d) => (d.item === i.id && i.did ? { item: d.item, start: i.did.start, finish: i.did.finish ?? (d.finish < i.did.start ? i.did.start : d.finish) } : d)), next = { ...r, items: JSON.stringify(items), chosen: JSON.stringify(done) }, c = caseOf(next, practiceOf(ws)), sheet = JSON.parse(r.frozen!) as Sheet;
   ws.record("visit.recorded", r.label, days(old), days(i.did)); return ws.data.update<Row>("chart", r.id, { items, chosen: done, frozen: { ...sheet, items, way: { done, bill: bill(c, done) } } });
 }
